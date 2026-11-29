@@ -3,6 +3,8 @@
 [Open Well Layers](https://coolcode.ca/welllayers/)
 
 <!-- coolcode:guide -->
+Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey.
+
 At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log.
 <!-- /coolcode:guide -->
 
@@ -10,7 +12,7 @@ At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 reco
 
 The B.C. selection follows 18 stable Langley well tags with usable driller descriptions. In the 2020 Nova Scotia Access database, the importer joins stratigraphy rows to colour, description and lithology lookup tables. It selects eight wells spaced across sorted well numbers for each of six rural Halifax County communities, requiring at least two valid intervals. These examples do not constitute a geological survey of either region. Only the public well identifier, nearest community, province and recorded layers are published.
 
-The driller’s source unit is feet. Metres use the exact factor 0.3048. Layers with absent or invalid depth bounds are omitted. Recorded intervals without a material description remain labelled, gaps are explicitly indicated, and the lower edge of the longest record determines the scale. Numbered bands show drilling order. Both columns now share a single labelled vertical axis. Consecutive bands use different fills and print the source material where space permits. Select any band to read its midpoint. Switch the depth axis to the shallower bottom to inspect thin surface intervals. The full description and any BC observation appear beside each result. Each column starts at local ground level. Raw logs can contain overlapping intervals. Corrected or incomplete records should be checked against the provincial sources.
+BC and Nova Scotia source units are feet; Ontario includes explicit ft/m bounds, converted to internal feet with the original interval retained beside the description. Metres use the exact factor 0.3048. Layers with absent or invalid depth bounds are omitted. Recorded intervals without a material description remain labelled, gaps are explicitly indicated, and the lower edge of the longest record determines the scale. Numbered bands show drilling order. Both columns now share a single labelled vertical axis. Consecutive bands use different fills and print the source material where space permits. Select any band to read its midpoint. Switch the depth axis to the shallower bottom to inspect thin surface intervals. The full description and any BC observation appear beside each result. Each column starts at local ground level. Raw logs can contain overlapping intervals. Corrected or incomplete records should be checked against the provincial sources.
 
 The address bar keeps the selected wells and depth units when a selection changes. Reopen the [Langley 30145 and Hammonds Plains 000119 comparison](https://coolcode.ca/welllayers/?left=BC-30145&right=NS-000119&units=m&depth=20#depth-probe) to inspect both logs at 20 metres.
 
@@ -26,7 +28,7 @@ A blank BC material field can still have an observation. The Nova Scotia archive
 
 ## Development
 
-The browser interface lives in `web/`. Run `python3 scripts/refresh.py` to retrieve the source records; install mdbtools first for the Nova Scotia Access export. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests`, and `python3 scripts/build.py` for a local build. Successful main builds deploy independently to GitHub Pages. Searches and comparisons stay in the browser.
+The browser interface lives in `web/`. Run `python3 scripts/refresh.py` to retrieve the source records; install mdbtools first for the Nova Scotia Access export. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests`, and `python3 scripts/build.py` for a local build. Successful main builds deploy independently to GitHub Pages. Comparisons of captured logs stay in the browser. Selecting “Load well” sends the entered Ontario well ID directly to the public Ontario map service; the response remains in tab memory and is not saved to a personal history. The shared aggregate counter receives only the tool ID.
 
 BC observations and coded descriptors are displayed separately from the material field. For Langley tag 30145, GWELLS leaves the first material blank but supplies an observation about a dug well. The numbered bands show drilling order. The empty-material fill is grey. Empty depths below the final log boundary appear separately from hatched gaps within a log. Neither layer order nor similar depths establish a shared formation, aquifer or well yield.
 
@@ -43,3 +45,21 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Expand or customize
+
+Edit `web/config.json`: `bc_tags`, `ns_communities`, `ns_logs_per_community`, `ontario_townships`, `ontario_candidate_limit` and `ontario_logs_per_township`. For example, add another township name from the official Ontario well-map layer, then run `python3 scripts/refresh.py`. The defaults do not restrict the on-demand Ontario ID lookup. The importer samples the first configured number of valid records in well-ID order from a bounded query per township. Counts derive from actual parsed records, not preset lengths. Invalid Ontario intervals are excluded with reasons in `web/data/ontario-status.json`; a township with fewer than two usable records stops the refresh. No interval is assigned an assumed unit.
+
+To refresh only Ontario while preserving the original BC/NS capture dates, run `python3 scripts/ontario.py`. The monthly full collector remains `refresh.yml`; it has manual dispatch and a separate schedule guard. Its configured refresh command needs mdbtools for the Nova Scotia Access database, Python and Node. Run tests and `python3 scripts/build.py`, commit source/config/validated data, then push main. GitHub Pages publishes the successful build; `dist/` stays untracked. Historical captures remain in Git history, with their original selections and dates.
+
+Ontario source: [Well Records](https://data.ontario.ca/dataset/well-records), under Open Government Licence – Ontario, queried through the province’s public well-map service. A map-service edition date is not supplied, so capture time is separate from the individual drilling dates. Only community, record ID, intervals, reported depth and drilling date are retained; owner details and street addresses are excluded. Ontario abbreviations remain source codes rather than inferred rock descriptions. Missing records are not proof that no well exists.
+
+The main status probe retains the BC/NS/full-refresh retrieval date; `data/ontario-status.json` independently records the Ontario capture (`checked_at`, `count`). The hub registers both probes. Community pages and `sitemap.xml` are built offline from the same captured logs.
+
+## Alberta review
+
+Alberta’s open-data catalogue labels the downloadable Water Well Information Database as Open Government Licence – Alberta. The source download page also says the database is for the acquiring client’s sole use. Because these statements conflict, Alberta records are not republished in this release. Resolve the reuse scope with the publisher before enabling an adapter; no private API key is the obstacle. References: [official catalogue](https://open.alberta.ca/opendata/e8c42d2b-f8e4-4c7f-8540-9f7b3681ee41), [download terms](https://groundwater.alberta.ca/WaterWells/d/), [web services documentation](https://groundwater.alberta.ca/WaterWells/docs/Web%20Services%20Overview.pdf).
+
+## Commit and publication identity
+
+Push code changes directly; never substitute a ZIP handoff. Use `911357+jsdyer@users.noreply.github.com` for both author and committer on human commits and verify both before pushing. Keep the authorized GitHub CLI login configured. Preserve GitHub Actions’ noreply identity on automated refresh commits.

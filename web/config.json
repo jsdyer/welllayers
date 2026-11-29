@@ -1,0 +1,43 @@
+{
+  "bc_tags": [
+    48,
+    50,
+    51,
+    52,
+    30145,
+    30146,
+    30152,
+    30153,
+    41874,
+    41892,
+    41893,
+    41897,
+    58621,
+    58629,
+    58639,
+    58644,
+    123889,
+    123890
+  ],
+  "ns_communities": [
+    "FALL RIVER",
+    "PORTERS LAKE",
+    "HAMMONDS PLAINS",
+    "UPPER TANTALLON",
+    "MUSQUODOBOIT HARBOUR",
+    "SAMBRO"
+  ],
+  "ns_logs_per_community": 8,
+  "ontario_townships": [
+    "UXBRIDGE",
+    "GUELPH",
+    "NEPEAN",
+    "DRUMMOND",
+    "NOTTAWASAGA",
+    "MUSKOKA",
+    "CHARLOTTENBURGH",
+    "OLIVER"
+  ],
+  "ontario_logs_per_township": 20,
+  "ontario_candidate_limit": 60
+}

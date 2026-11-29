@@ -1,7 +1,7 @@
 {
   "id": "welllayers",
   "title": "Well Layers",
-  "description": "Pick a depth to read every sampled Langley and rural Halifax well log, or compare two drillers’ exact intervals side by side.",
+  "description": "Compare sampled BC, Nova Scotia and Ontario well layers at the same depth, inspect drilling history and look up another Ontario well.",
   "category": "places",
   "tags": [
     "geology",
@@ -9,7 +9,9 @@
     "Langley",
     "Halifax",
     "depth",
-    "groundwater"
+    "groundwater",
+    "Ontario",
+    "well records"
   ],
   "icon": "layers",
   "url": "/welllayers/",
@@ -17,8 +19,8 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "B.C. GWELLS descriptions and Nova Scotia well-log material codes supply source intervals, gaps and drilling observations.",
+    "mode": "mixed",
+    "detail": "BC GWELLS, the 2020 Nova Scotia archive and Ontario well-map records; selected historical logs, explicit units and source dates.",
     "cadence": "Monthly",
     "probes": [
       {

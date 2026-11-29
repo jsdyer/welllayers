@@ -2,6 +2,7 @@ import {el, node} from './shared.mjs';
 import {depth, observations, sampleAtDepth} from './model.mjs';
 
 export function sourceLink(log) {
+  if(log.province==='ON'){const link=node('a','Ontario well record '+log.id+' ↗');link.href='https://www.ontario.ca/page/map-well-records';link.title='Search the official map for well ID '+log.id;return link;}
   const bc = log.province === 'BC';
   const link = node('a', bc ? 'GWELLS record ' + log.id + ' ↗' : 'NS database · well ' + log.id + ' ↗');
   link.href = bc ? 'https://apps.nrs.gov.bc.ca/gwells/well/' + encodeURIComponent(log.id)

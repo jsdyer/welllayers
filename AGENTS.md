@@ -26,3 +26,5 @@
   the extra practical detail in the hub README. Only the short source sentence
   belongs in the homepage record. Import the note with `scripts/sync_guides.py
   --tool TOOL_ID` in the hub before regenerating its README.
+
+- Follow the mandatory lifecycle in the hub repository for catalogue, guides, sitemaps, scheduled collectors, probes and Worker registration. Push changes directly with both commit identities set to `911357+jsdyer@users.noreply.github.com`; never substitute a ZIP or remove the working GitHub authorization.

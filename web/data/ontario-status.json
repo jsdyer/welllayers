@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-11-29T16:29:59.773373+00:00",
+  "count": 160,
+  "coverage": [
+    {
+      "township": "UXBRIDGE",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27UXBRIDGE%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "GUELPH",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27GUELPH%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "NEPEAN",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27NEPEAN%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "DRUMMOND",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27DRUMMOND%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "NOTTAWASAGA",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27NOTTAWASAGA%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "MUSKOKA",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27MUSKOKA%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "CHARLOTTENBURGH",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27CHARLOTTENBURGH%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    },
+    {
+      "township": "OLIVER",
+      "query_url": "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/MOE/Wells/MapServer/0/query?f=json&where=GEOGRAPHIC_TOWNSHIP_NAME%3D%27OLIVER%27+AND+GEO+IS+NOT+NULL+AND+DEPTH_M+%3E+0&outFields=WELL_ID%2CGEO%2CWELL_COMPLETED_DATE%2CGEOGRAPHIC_TOWNSHIP_NAME%2CDEPTH_M%2CPATH&returnGeometry=false&orderByFields=WELL_ID&resultRecordCount=60",
+      "candidates": 60,
+      "selected": 20,
+      "more_candidates": true
+    }
+  ],
+  "rejected": [
+    {
+      "township": "UXBRIDGE",
+      "rejected": "1904964",
+      "reason": "Ontario reported a non-positive interval. Open the original record."
+    },
+    {
+      "township": "GUELPH",
+      "rejected": "6509742",
+      "reason": "Unrecognized Ontario depth or unit: .6 m"
+    }
+  ],
+  "source": "https://data.ontario.ca/dataset/well-records",
+  "licence": "Open Government Licence \u2013 Ontario",
+  "edition": "Live map-service capture; individual drilling dates are historical. A map-service edition date is not supplied."
+}

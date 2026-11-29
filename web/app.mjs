@@ -1,3 +1,4 @@
+import {ontarioQuery,ontarioLog} from './ontario.mjs';
 import {drawColumns} from './columns.mjs';
 import {el,node,read,option,format} from "./shared.mjs";
 import {depth,depthLabel,extent,tableRows,alignedLayers,observations,probeFeet} from "./model.mjs";
@@ -10,7 +11,7 @@ function panel(log,max,unit){
  const box=node("article");box.append(node("h2",log.place),node("p",log.province+" · Well "+log.id));
  const table=node("table"),head=node("thead"),headers=node("tr");headers.append(node("th","Depth ("+unit+")"),node("th","Driller’s description"));head.append(headers);table.append(head);
  const body=node("tbody");for(const [a,b,text,note] of tableRows(log.layers)){const row=node("tr");row.append(node("td",depthLabel(a,unit)+"–"+depthLabel(b,unit)),node("td",text));if(note)row.lastChild.append(node("small",note,"source-note"));body.append(row);}table.append(body);box.append(table);
- box.append(sourceLink(log));return box;
+ if(log.drilled)box.append(node('p','Recorded drilling completion: '+log.drilled));if(log.fetched_at)box.append(node('p','Live Ontario record retrieved '+log.fetched_at));box.append(sourceLink(log));return box;
 }
 function render(){
  const logs=["left","right"].map(id=>records.find(r=>key(r)===el(id).value));const max=extent(logs);
@@ -34,7 +35,7 @@ function render(){
 }
 try{
  const [status,logs]=await Promise.all([read("status"),read("logs")]);records=logs;
- el("count").textContent=format.format(status.count);el("stamp").textContent=status.intervals+" intervals · Retrieved "+status.retrieved;
+ el("count").textContent=format.format(status.count);el("stamp").textContent=status.intervals+" intervals · BC/NS retrieved "+status.retrieved+(status.ontario_checked_at?" · Ontario retrieved "+status.ontario_checked_at.slice(0,10):"");
  for(const id of ["left","right"]){for(const log of records)option(id,log.province+" · "+log.place+" · "+log.id,key(log));}
  el("left").value="BC-48";el("right").value=key(records.find(r=>r.province==="NS"&&r.place==="Fall River"));
  const controlIds = ["left", "right", "units", "scale"];
@@ -60,7 +61,7 @@ try{
    window.history.replaceState(window.history.state, '', selection);
    render();
  }
- document.querySelector("form").addEventListener("change", event => {
+ document.querySelector('form[aria-label="Comparison filters"]').addEventListener("change", event => {
    if (event.target.id === 'units' && feet != null) {
      el('probe-depth').value = String(Number(depth(feet, el('units').value).toPrecision(14)));
    }
@@ -77,5 +78,6 @@ try{
    update();
  };
  for (const id of ['sample-area', 'sample-status']) el(id).onchange = render;
+ el('ontario-lookup').addEventListener('submit',async event=>{event.preventDefault();el('ontario-load').disabled=true;el('ontario-message').textContent='Requesting the Ontario well record…';try{const url=ontarioQuery(el('ontario-id').value),response=await fetch(url,{signal:AbortSignal.timeout(30000),credentials:'omit',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Ontario returned HTTP '+response.status);const data=await response.json();if(data.error)throw Error(data.error.message||'The source reported an error.');if(data.features?.length!==1)throw Error('No single well record matched this ID. Use the official Ontario map.');const log=ontarioLog(data.features[0].attributes);log.fetched_at=new Date().toISOString();const previous=records.findIndex(r=>key(r)===key(log));if(previous<0){records.push(log);for(const id of ['left','right'])option(id,log.province+' · '+log.place+' · '+log.id,key(log));if(![...el('sample-area').options].some(o=>o.value===log.place))option('sample-area',log.place,log.place);}else records[previous]=log;el('left').value=key(log);el('count').textContent=format.format(records.length);el('ontario-message').textContent='Loaded Ontario '+log.id+' · '+log.layers.length+' recorded intervals · Retrieved '+log.fetched_at+'. Live additions last only in this tab. Shared links to uncaptured IDs must be loaded again.';update();}catch(e){el('ontario-message').textContent=e.message+' The existing comparison is unchanged.';}finally{el('ontario-load').disabled=false;}});
  render();
 }catch{el("notice").textContent="The well logs could not be loaded. See Sources & method for the original records.";}

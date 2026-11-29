@@ -18,8 +18,9 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 BC = 'https://apps.nrs.gov.bc.ca/gwells/api/v2/wells/'
 NS = 'https://novascotia.ca/nse/groundwater/docs/NS_Well_Logs_2020.zip'
-TAGS = [48,50,51,52,30145,30146,30152,30153,41874,41892,41893,41897,58621,58629,58639,58644,123889,123890]
-COMMUNITIES = ['FALL RIVER','PORTERS LAKE','HAMMONDS PLAINS','UPPER TANTALLON','MUSQUODOBOIT HARBOUR','SAMBRO']
+CONFIG=json.loads((ROOT/'web/config.json').read_text())
+TAGS=CONFIG['bc_tags']
+COMMUNITIES=CONFIG['ns_communities']
 
 
 def fetch(url):
@@ -87,9 +88,11 @@ def ns_logs(zipped, directory):
     result=[]
     for place in COMMUNITIES:
         ids=sorted(k for k in strata if location[k]==place and len(strata[k])>=2)
-        if len(ids)<8: raise ValueError(f'Missing logs for {place}')
-        for i in range(8):
-            key=ids[(len(ids)-1)*i//7]
+        count=CONFIG['ns_logs_per_community']
+        if count<2: raise ValueError('Select at least two NS logs per community')
+        if len(ids)<count: raise ValueError(f'Missing logs for {place}')
+        for i in range(count):
+            key=ids[(len(ids)-1)*i//(count-1)]
             result.append(dict(id=key,province='NS',place=place.title(),layers=sorted(strata[key])))
     return result
 
@@ -104,10 +107,13 @@ def main():
         logs=ns_logs(zipped,temp)
         with ThreadPoolExecutor(max_workers=3) as pool:
             logs.extend(pool.map(lambda t:bc_log(t,args.source_cache),TAGS))
+    from ontario import collect
+    on_logs,on_status=collect(CONFIG,args.source_cache)
+    logs.extend(on_logs)
     logs.sort(key=lambda r:(r['province'],r['place'],r['id']))
-    status=dict(retrieved=datetime.now(timezone.utc).date().isoformat(),count=len(logs),intervals=sum(len(r['layers']) for r in logs))
+    status=dict(retrieved=datetime.now(timezone.utc).date().isoformat(),count=len(logs),intervals=sum(len(r['layers']) for r in logs),ontario_checked_at=on_status['checked_at'])
     dest=ROOT/'web/data'
-    for name,obj in [('logs',logs),('status',status)]:
+    for name,obj in [('logs',logs),('status',status),('ontario-status',on_status)]:
         (dest/f'{name}.json').write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
     print(status)
 

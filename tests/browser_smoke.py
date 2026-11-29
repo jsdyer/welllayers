@@ -72,6 +72,14 @@ def main():
                 assert 'Enter a depth' in page.locator('#probe-summary').inner_text()
                 assert page.locator('#pair-evidence').inner_text() == ''
                 page.locator('#example').click()
+                page.locator('#left').select_option('ON-1904682')
+                assert 'Ontario source interval' in page.locator('#result').inner_text()
+                assert 'Recorded drilling completion' in page.locator('#result').inner_text()
+                page.route('**/MOE/Wells/MapServer/0/query?**',lambda route:route.fulfill(status=200,json={'features':[{'attributes':{'WELL_ID':'9999999','GEO':'BRWN ;SAND ;;;0 m;3.048 m|GREY ;CLAY ;;;10 ft;20 ft|','GEOGRAPHIC_TOWNSHIP_NAME':'NEW TOWNSHIP','WELL_COMPLETED_DATE':'2020/01/01'}}]}))
+                page.locator('#ontario-id').fill('9999999');page.locator('#ontario-load').click()
+                page.wait_for_function("document.querySelector('#left').value==='ON-9999999'")
+                assert 'NEW TOWNSHIP' in page.locator('#result').inner_text()
+                page.locator('#example').click()
                 page.locator("#well-plot").screenshot(path=str(screenshots / "columns.png"))
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
@@ -86,7 +94,15 @@ def main():
                     assert page.locator("#probe-depth").input_value() == "20"
                     assert page.locator("#units").input_value() == "m"
                     page.mouse.move(0, 0)
-                    page.locator("#well-plot").screenshot(
+                    page.locator('#left').select_option('ON-1904682')
+                assert 'Ontario source interval' in page.locator('#result').inner_text()
+                assert 'Recorded drilling completion' in page.locator('#result').inner_text()
+                page.route('**/MOE/Wells/MapServer/0/query?**',lambda route:route.fulfill(status=200,json={'features':[{'attributes':{'WELL_ID':'9999999','GEO':'BRWN ;SAND ;;;0 m;3.048 m|GREY ;CLAY ;;;10 ft;20 ft|','GEOGRAPHIC_TOWNSHIP_NAME':'NEW TOWNSHIP','WELL_COMPLETED_DATE':'2020/01/01'}}]}))
+                page.locator('#ontario-id').fill('9999999');page.locator('#ontario-load').click()
+                page.wait_for_function("document.querySelector('#left').value==='ON-9999999'")
+                assert 'NEW TOWNSHIP' in page.locator('#result').inner_text()
+                page.locator('#example').click()
+                page.locator("#well-plot").screenshot(
                         path=str(review / f"Langley-Hammonds-Plains-{width}.png"), animations="disabled")
                 assert not errors, errors
                 browser.close()

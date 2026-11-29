@@ -33,3 +33,5 @@
 .slice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.well-track .slice:focus-visible{z-index:3;outline:3px solid #151f1b;outline-offset:-3px}
 .beyond{position:absolute;bottom:0;left:0;right:0;border-top:2px solid #706958;background:#eeebe0;padding:4px;color:#585645;font-size:.8rem}
 @media(max-width:550px){.columns{grid-template-columns:2.55rem repeat(2,minmax(0,1fr));gap:.35rem;padding:.85rem .5rem 1.1rem .2rem}.well-track .slice{font-size:.72rem}.well-heading{font-size:.88rem}}
+
+.guide-list{columns:3}.community-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.community-records article{padding:1rem;border:1px solid #b7c9ce;overflow-wrap:anywhere}.notice{padding:1rem;background:#edf6f3}#ontario-lookup input{max-width:100%;padding:.6rem;font:inherit}#ontario-message{overflow-wrap:anywhere}@media(max-width:700px){.guide-list{columns:1}.community-records{grid-template-columns:1fr}}

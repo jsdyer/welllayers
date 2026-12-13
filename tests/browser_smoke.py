@@ -96,6 +96,30 @@ def main():
                     page.mouse.move(0, 0)
                     page.locator("#well-plot").screenshot(
                         path=str(review / f"Langley-Hammonds-Plains-{width}.png"), animations="disabled")
+                page.click("#bc-tab")
+                page.wait_for_function("document.querySelector('#bc-near').options.length>0")
+                assert page.locator("#bc-cards article").count()==3
+                assert "coarse sand" in page.locator("#bc-cards").inner_text()
+                page.select_option("#bc-town",label="Fort Langley")
+                page.click("#bc-in")
+                page.click("#bc-map")
+                assert page.locator("#bc-near option").count()==16
+                page.route('**/gwells/api/v2/wells/999999', lambda route:route.fulfill(status=200,json={'well_tag_number':999999,'city':'Sample','lithologydescription_set':[{'start':0,'end':8,'lithology_raw_data':'Till'}]}))
+                page.fill("#bc-tag","999999")
+                page.click("#bc-go")
+                page.wait_for_function("document.querySelector('#bc-message').textContent.includes('Loaded 1')")
+                page.fill("#bc-depth","1")
+                assert 'Till' in page.locator("#bc-cards article").first.inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                shared=page.locator("#bc-link").get_attribute("href")
+                assert "999999" in shared and "metres=1" in shared
+                page.goto(shared)
+                page.wait_for_selector("#bc-open")
+                page.click("#bc-open")
+                page.wait_for_function("document.querySelector('#bc-message').textContent.includes('Shared comparison loaded')")
+                assert 'Till' in page.locator("#bc-cards article").first.inner_text()
+                page.click("#bc-reset")
+                page.screenshot(path=str(screenshots / "bc-mobile.png"),full_page=True)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: comparison filters, project subpath and mobile layout")

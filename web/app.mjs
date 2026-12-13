@@ -33,7 +33,14 @@ function render(){
  el("notice").textContent="Each band is a driller’s interval. Select one to inspect its midpoint in both wells. Colours distinguish successive intervals, diagonal lines show unlogged depths, and the dashed line marks the selected depth.";
 
 }
-try{
+const mapView=new URLSearchParams(location.search).get('view')==='bc';
+el(mapView?'bc-tab':'pair-tab').setAttribute('aria-current','page');
+if(mapView){
+ el('pair-view').hidden=true;el('bc-view').hidden=false;
+ document.querySelector('.metric').hidden=true;
+ document.querySelector('.hero p:last-child').textContent='Explore the provincial well index, select three logs and see what drillers recorded at the same depth.';
+ import('./bc.mjs').catch(()=>el('bc-count').textContent='The map module failed to load. Reload the page or choose Two well logs.');
+}else try{
  const [status,logs]=await Promise.all([read("status"),read("logs")]);records=logs;
  el("count").textContent=format.format(status.count);el("stamp").textContent=status.intervals+" intervals · BC/NS retrieved "+status.retrieved+(status.ontario_checked_at?" · Ontario retrieved "+status.ontario_checked_at.slice(0,10):"");
  for(const id of ["left","right"]){for(const log of records)option(id,log.province+" · "+log.place+" · "+log.id,key(log));}

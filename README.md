@@ -6,6 +6,7 @@
 Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey.
 
 At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log.
+On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals.
 <!-- /coolcode:guide -->
 
 ## Reading the records
@@ -63,3 +64,11 @@ Alberta’s open-data catalogue labels the downloadable Water Well Information D
 ## Commit and publication identity
 
 Push code changes directly; never substitute a ZIP handoff. Use `911357+jsdyer@users.noreply.github.com` for both author and committer on human commits and verify both before pushing. Keep the authorized GitHub CLI login configured. Preserve GitHub Actions’ noreply identity on automated refresh commits.
+
+## [B.C. well map](https://coolcode.ca/welllayers/?view=bc)
+
+The province-wide tag locator is a dated reference. `python3 scripts/bc_locations.py` downloads the public [GWELLS locations](https://apps.nrs.gov.bc.ca/gwells/api/v2/wells/locations?limit=2) in pages. It retains the tag and rounded latitude/longitude in thousandths of a degree, excluding missing coordinates and points outside the B.C. bounding rectangle. Positions, tag spacing and nearest distances are approximate. The first sixteen nearby tags are a shortcut. Any numeric tag can be entered directly. The comparison link stores only three tags and a depth. Saved examples open locally. Other shared tags require one explicit click to request their logs from GWELLS. No inference about a property or drinking water is supported.
+
+A new tag request goes directly from the browser to the [provincial API](https://apps.nrs.gov.bc.ca/gwells/api/). Extracted geological intervals and community names stay in this tab. Names of owners, street addresses and identifiers of property parcels are excluded. Saved samples work without a live lookup. Contains information licensed under the Open Government Licence – British Columbia. See [Lithology of Ground Water Wells](https://open.canada.ca/data/en/dataset/dd462162-f358-463d-ab25-9115fb30006b).
+
+The map has no third-party tiles. Its simplified outline uses public-domain [Natural Earth 1:10m provincial polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson) reduced to B.C. outer rings. Community labels adapt the 19 November 2026 [GeoNames cities500](https://www.geonames.org/) edition from [Nightfinder](https://github.com/jsdyer/nightfinder/blob/057b8294712bac5490e62c8e47bb18f90ec70143/web/geonames.mjs), filtered to B.C. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Run `python3 scripts/bc_basemap.py ne_10m_admin_1_states_provinces.geojson geonames.mjs` to rebuild. These fixed files are independent of scheduled sample updates.

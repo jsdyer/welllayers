@@ -1,7 +1,7 @@
 {
   "id": "welllayers",
   "title": "Well Layers",
-  "description": "Compare sampled BC, Nova Scotia and Ontario well layers at the same depth, inspect drilling history and look up another Ontario well.",
+  "description": "Explore the B.C. well map, look up Ontario and B.C. well tags and compare drilling logs with Nova Scotia at the same depth.",
   "category": "places",
   "tags": [
     "geology",
@@ -11,7 +11,11 @@
     "depth",
     "groundwater",
     "Ontario",
-    "well records"
+    "well records",
+    "driller",
+    "GWELLS",
+    "well map",
+    "BC"
   ],
   "icon": "layers",
   "url": "/welllayers/",
@@ -20,7 +24,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "BC GWELLS, the 2020 Nova Scotia archive and Ontario well-map records; selected historical logs, explicit units and source dates.",
+    "detail": "BC GWELLS, the Nova Scotia 2020 archive and Ontario well records. The B.C. tag map is a dated snapshot.",
     "cadence": "Monthly",
     "probes": [
       {

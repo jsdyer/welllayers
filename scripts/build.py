@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from community_pages import generate
+from ontario import verify
 from search_metadata import add_search_metadata
 from collection import build_collection
 
@@ -65,6 +66,14 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(add_search_metadata(page,tool), encoding="utf-8")
+        data = stage / "data"
+        logs = json.loads((data / "logs.json").read_bytes())
+        status = json.loads((data / "status.json").read_bytes())
+        ontario = json.loads((data / "ontario-status.json").read_bytes())
+        verify(logs, ontario)
+        if (status["count"] != len(logs) or status["intervals"] != sum(len(r["layers"]) for r in logs)
+                or status["ontario_checked_at"] != ontario["checked_at"]):
+            raise ValueError("Well counts or dates differ from the saved logs")
         generate(stage,tool)
         build_collection(stage,tool)
         (stage / ".nojekyll").touch()

@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -72,6 +73,8 @@ def main():
                 assert 'Enter a depth' in page.locator('#probe-summary').inner_text()
                 assert page.locator('#pair-evidence').inner_text() == ''
                 page.locator('#example').click()
+                page.locator('#left').select_option('ON-6509742')
+                assert '0 m–.6 m' in page.locator('#result').inner_text()
                 page.locator('#left').select_option('ON-1904682')
                 assert 'Ontario source interval' in page.locator('#result').inner_text()
                 assert 'Recorded drilling completion' in page.locator('#result').inner_text()
@@ -120,6 +123,29 @@ def main():
                 assert 'Till' in page.locator("#bc-cards article").first.inner_text()
                 page.click("#bc-reset")
                 page.screenshot(path=str(screenshots / "bc-mobile.png"),full_page=True)
+                # A shared link can name a well outside the current sample.
+                # Do not substitute a default, fetch on open or accept a different ID.
+                requests = []
+                def respond(route):
+                    requests.append(route.request.url)
+                    key = '8888888' if len(requests) == 1 else '9999999'
+                    route.fulfill(json={'features': [{'attributes': {
+                        'WELL_ID': key, 'GEO': ';;;;0 m;.6 m|',
+                        'GEOGRAPHIC_TOWNSHIP_NAME': 'EXAMPLE'}}]})
+                page.route('**/MOE/Wells/MapServer/0/query?**', respond)
+                page.goto(f"http://127.0.0.1:{server.server_port}/welllayers/?left=BC-30145&right=ON-9999999")
+                button = page.locator('#shared-ontario button')
+                button.wait_for()
+                assert not requests and not page.locator('#well-comparison').is_visible()
+                button.click()
+                page.get_by_text('Ontario returned a different well ID.', exact=False).wait_for()
+                assert len(requests) == 1 and not page.locator('#well-comparison').is_visible()
+                button.click()
+                page.locator('#well-comparison').wait_for()
+                assert len(requests) == 2 and page.locator('#left').input_value() == 'BC-30145'
+                assert page.locator('#right').input_value() == 'ON-9999999'
+                assert '0 m–.6 m' in page.locator('#result article').nth(1).inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: comparison filters, project subpath and mobile layout")

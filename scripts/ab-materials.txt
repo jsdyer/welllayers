@@ -1,0 +1,102 @@
+Aquifer
+Bedrock
+Bentonite
+Blind
+Boulders
+Caprock
+Chert
+Clay
+Clay & Boulders
+Clay & Coal
+Clay & Gravel
+Clay & Rocks
+Clay & Sand
+Clay & Sandstone
+Clay & Sandstone Layers
+Clay & Shale
+Clay & Silt
+Claystone
+Coal
+Colluvium
+Concretions
+Conglomerate
+Dolomite
+Drift
+Fill
+Formation
+Granite
+Gravel
+Gravel & Boulders
+Gravel & Hard Pan
+Hard Ledges
+Hard Pan
+Ironstone
+Limestone
+Lost Circulation
+Mudstone
+Mudstone & Siltstone
+Muskeg
+Old Well
+Organic Matter
+Overburden
+Pale Beds
+Pea Gravel
+Predrilled
+Quicksand
+Rocks
+Sand
+Sand & Boulders
+Sand & Clay
+Sand & Clay Stringers
+Sand & Coal
+Sand & Gravel
+Sand & Rocks
+Sand & Sandstone
+Sand & Shale
+Sand & Silt
+Sand & Till
+Sandrock
+Sandstone
+Sandstone & Clay Strg's
+Sandstone & Coal
+Sandstone & Gravel
+Sandstone & Rocks
+Sandstone & Shale
+Sandstone & Shale Ledges
+Sandstone & Shale Strg's
+Sandstone & Shale Stringers
+Sandstone Stringers
+Sea Shells
+See Comments
+Shale
+Shale & Coal
+Shale & Gravel
+Shale & Rocks
+Shale & Sandstone
+Shale & Sandstone Ledges
+Shale & Sandy Stringers
+Shale & Silt
+Shale & Siltstone
+Shale Stringers
+Silt
+Silt & Coal
+Silt & Rocks
+Silt & Sandstone
+Siltstone
+Siltstone & Coal
+Siltstone & Sandstone
+Soapstone
+Stones
+Surficial
+Tarsand
+Till
+Till & Clay
+Till & Gravel
+Till & Rocks
+Till & Sand
+Till & Sand Stringers
+Topsoil
+Traprock
+Unknown
+Unreadable
+Volcanic Tuff

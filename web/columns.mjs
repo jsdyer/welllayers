@@ -18,6 +18,11 @@ export function drawColumns(logs, limit, unit, probe, selectDepth) {
   plot.append(ruler);
   for (const [column,well] of logs.entries()) {
     const track = node('div',undefined,'well-track');
+    if (!well.layers.length) {
+      track.append(node('small','No logged intervals','empty-track'));
+      plot.append(track);
+      continue;
+    }
     const bottom = Math.max(...well.layers.map(row=>row[1]));
     if (bottom < limit) {
       const beyond=node('div',undefined,'beyond');

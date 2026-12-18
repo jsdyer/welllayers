@@ -34,6 +34,15 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_alberta_chunk_damage_fails_closed(self):
+        chunk = self.root / "web/data/ab/0.json.gz"
+        chunk.write_bytes(chunk.read_bytes()[:20])
+        with self.assertRaisesRegex(ValueError, "Alberta data"):
+            build(self.root)
+        chunk.unlink()
+        with self.assertRaisesRegex(ValueError, "Incomplete Alberta"):
+            build(self.root)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

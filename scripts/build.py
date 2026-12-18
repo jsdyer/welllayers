@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from community_pages import generate
 from ontario import verify
+from alberta import verify as verify_alberta
 from search_metadata import add_search_metadata
 from collection import build_collection
 
@@ -58,6 +59,8 @@ def build(root=ROOT):
         shutil.copytree(web, stage)
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        alberta = verify_alberta(stage / 'data/ab')
+        page = page.replace("{{ALBERTA_DATE}}", alberta['retrieved'])
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:

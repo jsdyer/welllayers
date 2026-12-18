@@ -49,9 +49,15 @@ function render(loadOntario){
  el("notice").textContent="Each band is a driller’s interval. Select one to inspect its midpoint in both wells. Colours distinguish successive intervals, diagonal lines show unlogged depths, and the dashed line marks the selected depth.";
 
 }
-const mapView=new URLSearchParams(location.search).get('view')==='bc';
-el(mapView?'bc-tab':'pair-tab').setAttribute('aria-current','page');
-if(mapView){
+const view=new URLSearchParams(location.search).get('view');
+const mapView=['ab','bc'].includes(view);
+el(mapView?view+'-tab':'pair-tab').setAttribute('aria-current','page');
+if(view==='ab'){
+ el('pair-view').hidden=true;el('ab-view').hidden=false;
+ document.querySelector('.metric').hidden=true;
+ document.querySelector('.hero p:last-child').textContent='How deep did nearby drillers go? Explore Alberta well records and compare the materials recorded at two sites.';
+ import('./ab.mjs').catch(()=>el('ab-count').textContent='The Alberta map could not load. Reload the page or open the provincial source.');
+}else if(mapView){
  el('pair-view').hidden=true;el('bc-view').hidden=false;
  document.querySelector('.metric').hidden=true;
  document.querySelector('.hero p:last-child').textContent='Explore the provincial well index, select three logs and see what drillers recorded at the same depth.';

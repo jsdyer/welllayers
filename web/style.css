@@ -85,3 +85,65 @@
 }
 
 .empty-track{display:block;padding:.65rem;background:#eeebe0;overflow-wrap:anywhere}
+
+/* Keep the Alberta well identifiers and exact bounds beside the depth marker. */
+.ab-heading,.ab-share,.ab-depths{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.ab-heading,.ab-share{justify-content:space-between}
+.ab-heading a,.ab-share a,.ab-source{font-size:.95rem;font-weight:650}
+.ab-heading a{margin-block:.65rem}
+#ab-grid[inert]{display:none}
+#ab-summary strong,#ab-summary small{display:block}
+#ab-summary strong{margin-top:.25rem}
+#ab-summary p{margin:.5rem 0}
+#ab-compare,#ab-locator{scroll-margin-top:1rem;outline:none}
+#ab-compare .ab-controls{margin:.25rem 0 1rem}
+#ab-compare .ab-controls label:nth-child(2){flex-grow:2}
+#ab-compare .ab-controls input{height:2.8rem}
+#ab-view button[aria-pressed=true]{background:var(--ink);color:white}
+#ab-probe,#ab-intervals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+#ab-probe{white-space:normal}
+#ab-probe>div{background:#fffdf6;border:1px solid var(--rule);border-top:4px solid #8b3215;padding:.8rem 1rem;overflow-wrap:anywhere}
+#ab-probe>div+div{border-top-color:#433683}
+#ab-probe small{color:#803612}
+#ab-probe>div+div small{color:#433683}
+#ab-probe strong{display:block;font:normal clamp(1.22rem,3vw,1.85rem)/1.12 Georgia,serif;margin:.3rem 0}
+#ab-probe span{font-size:.93rem;font-weight:500;font-variant-numeric:tabular-nums}
+.ab-help{margin:.6rem 0}
+#ab-intervals{margin-bottom:.8rem}
+#ab-intervals select{font-size:.88rem}
+#ab-plot .well-heading small{overflow-wrap:anywhere}
+#ab-plot .well-track:focus-visible{outline:3px solid #161815;outline-offset:1px}
+#ab-plot .slice span{position:relative;z-index:2;background-color:inherit;padding-right:.35rem;max-width:85%}
+.ab-share{margin:1rem 0}
+#ab-cards .ab-source{display:block;margin:.55rem 0;overflow-wrap:anywhere}
+#ab-cards td:first-child{white-space:normal}
+#ab-cards .ab-caution{color:#742e0d;font-size:.91rem}
+@media(max-width:680px){
+  .ab-heading{gap:0}
+  .ab-heading h2{margin-bottom:0!important}
+  .ab-depths{flex-basis:100%}
+  .ab-depths button{flex:1}
+  #ab-intervals{grid-template-columns:minmax(0,1fr)}
+  #ab-probe{gap:.4rem}
+  #ab-probe>div{padding:.55rem}
+  #ab-probe small,#ab-probe span{font-size:.8rem}
+  #ab-plot .ruler span{font-size:.66rem}
+}
+@media print{
+  body:has(#ab-view:not([hidden])){background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body:has(#ab-view:not([hidden])) :is(header,footer,#well-tabs,#sources,cc-notice,cc-header,cc-footer,main>section),
+  #ab-view :is(.ab-heading a,#ab-load,#ab-centre,#ab-message,.ab-depths,.ab-share,#ab-intervals,.ab-help,#ab-grid label,#ab-grid .bc-buttons,.ab-controls label+label){display:none}
+  #ab-grid+p.bc-fine{display:none}
+  #ab-view h2{font-size:17pt;margin:.3em 0}
+  #ab-view #ab-grid{grid-template-columns:1.2fr 1fr}
+  #ab-view #ab-map{height:58mm}
+  #ab-view .ab-controls input{border:none;padding:0;height:auto}
+  #ab-plot,#ab-probe,#ab-cards article,#ab-grid,#ab-view tr{break-inside:avoid}
+  #ab-cards{grid-template-columns:1fr 1fr}
+  #ab-plot .well-track,#ab-plot .ruler{height:70mm}
+  #ab-view .columns{padding-block:.65rem}
+  #ab-view :is(p,#ab-summary){margin-block:.5rem}
+  #ab-view #ab-grid{padding-block:.25rem}
+  #ab-compare .ab-controls{margin-bottom:.5rem}
+  #ab-view #ab-cards article{padding:.65rem}
+}

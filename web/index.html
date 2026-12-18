@@ -3,10 +3,13 @@
 </head><body><header><div class="inner top"><a href="https://coolcode.ca/">CoolCode.ca</a><a href="#sources">Sources &amp; method ↓</a></div><div class="inner hero"><div><h1>{{TITLE}}</h1><p data-coolcode-commitments><a href="/about/#our-commitments">No ads · No account · How CoolCode works</a></p><p>What lies below the surface? Compare recorded geological intervals in BC, Nova Scotia and Ontario. Explore B.C. and Alberta well maps and read Alberta drilling reports.</p></div><div class="metric"><strong id="count">…</strong><span>well logs</span><small id="stamp"></small></div></div></header><main class="inner">
 <nav id="well-tabs" aria-label="Well comparisons"><a href="./" id="pair-tab">Two well logs</a><a id="bc-tab" href="?view=bc">B.C. well map</a><a id="ab-tab" href="?view=ab">Alberta well map</a></nav>
 <div id="ab-view" hidden>
-<h2>Find Alberta drilling records</h2>
-<p id="ab-count" role="status">Opening the Alberta map…</p>
+<div class="ab-heading">
+<h2 id="ab-locator" tabindex="-1">Find Alberta drilling records</h2>
+<a href="#ab-compare" id="ab-jump" hidden>Compare the two logs ↓</a>
+</div>
+<p id="ab-count" data-coolcode-data-date role="status">Opening the Alberta map…</p>
 <p class="ab-intro">Choose a community, tap the map or enter coordinates. Locations are approximate. Some points mark the centre of a quarter-section or section. Overlapping dots may represent several records.</p>
-<div id="ab-grid">
+<div id="ab-grid" inert>
 <div>
 <label>Find an Alberta community<select id="ab-town"></select></label>
 <canvas id="ab-map" role="img" aria-label="Alberta well records. Teal dots mark approximate positions. Use the community or coordinate controls to change the centre."></canvas>
@@ -29,15 +32,28 @@
 <p id="ab-message" role="status">Start with two example records. Enter any GIC well ID to compare another.</p>
 </div>
 </div>
-<p class="bc-fine">Your coordinates stay in this tab. This page loads groups of Alberta records from CoolCode. No lookup goes to Alberta. A shared link includes your selected IDs and depth.</p>
-<div class="bc-buttons">
+<p class="bc-fine">Your coordinates stay in this tab. Well Layers loads groups of records from CoolCode. No lookups go to Alberta unless you open a provincial report.</p>
+<section id="ab-compare" tabindex="-1" aria-labelledby="ab-title" hidden>
+<div class="ab-heading"><h2 id="ab-title">Compare Alberta drilling logs</h2>
+<a href="#ab-locator">Map and nearby records ↑</a></div>
+<div class="bc-buttons ab-controls">
 <label>Depth below ground (m)<input type="number" min="0" step="any" value="10" id="ab-depth"></label>
 <label>Move the depth marker<input type="range" min="0" max="100" step="0.1" id="ab-slider"></label>
-<a id="ab-link">Link to these records</a>
+<div class="ab-depths" role="group" aria-label="Try a depth below ground">
+<button type="button" data-ab-metres="5">5 m</button>
+<button type="button" data-ab-metres="10">10 m</button>
+<button type="button" data-ab-metres="20">20 m</button>
 </div>
-<p id="ab-probe" role="status"></p>
+</div>
+<div id="ab-probe" role="status" aria-atomic="true"></div>
+<p class="bc-fine ab-help">Depth starts at each site’s ground surface. Choose an interval in either log to compare its midpoint across both sites.</p>
+<div id="ab-intervals"></div>
 <div id="ab-plot"></div>
+<div class="ab-share"><a id="ab-link">Link to this comparison</a>
+<span class="bc-fine">Links preserve both records, reports and depth. The map reopens within 10 km of A.</span></div>
 <div id="ab-cards"></div>
+<p class="bc-fine" id="ab-disclosure">Provincial reports open on Alberta’s website and may contain owner information excluded from Well Layers. If a report is unavailable, search the <a href="https://groundwater.alberta.ca/WaterWells/" rel="noreferrer">Alberta Water Wells map</a> by GIC well ID.</p>
+</section>
 <p>Read each bottom depth from the local ground surface. The first interval starts at zero and each subsequent interval starts at the previous distinct bottom. Equal bottoms share a row. Colours separate intervals. Records can be incomplete and tell you neither the water quality nor what lies beneath a particular property.</p>
 <p class="bc-fine">Government of Alberta, Alberta Water Well Information Database (AWWID). Retrieved {{ALBERTA_DATE}} from <a href="https://groundwater.alberta.ca/WaterWells/d/">Alberta Water Wells</a>. Contains information licensed under the <a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>. Check a GIC well ID on the <a href="https://groundwater.alberta.ca/WaterWells/">official map</a>.</p>
 <p class="bc-fine">Outline from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Community labels adapted from <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

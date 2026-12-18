@@ -159,6 +159,37 @@ def main():
                 assert page.locator('#ab-near option').count() == 30
                 for width in [390,1280]:
                     page.set_viewport_size({'width':width,'height':880})
+                    page.goto(f"http://127.0.0.1:{server.server_port}/welllayers/?view=ab&wells=40000,257312&metres=10")
+                    page.wait_for_selector('#ab-probe strong')
+                    assert 0 <= page.locator('#ab-probe').bounding_box()['y'] < 650
+                    assert page.locator('#ab-probe strong').all_text_contents() == ['Shale','Shale']
+                    assert '8.2296–13.716 m (27–45 ft)' in page.locator('#ab-probe').inner_text()
+                    assert '9.144–11.5824 m (30–38 ft)' in page.locator('#ab-probe').inner_text()
+                    for i,gic in enumerate(['40000','257312']):
+                        source = page.locator('#ab-cards .ab-source').nth(i)
+                        assert source.get_attribute('href') == 'https://environment.extranet.gov.ab.ca/apps/GIC/Report/ViewReport.aspx?wellid='+gic
+                        assert source.get_attribute('referrerpolicy') == 'no-referrer'
+                    page.click('[data-ab-metres="5"]')
+                    assert page.locator('#ab-probe strong').all_text_contents() == ['Shale','Till']
+                    page.click('[data-ab-metres="20"]')
+                    assert page.locator('#ab-probe strong').all_text_contents() == ['Shale','Sandstone']
+                    for i,depth in enumerate(['59.436','67.056']):
+                        page.fill('#ab-depth',depth)
+                        assert 'final logged boundary' in page.locator('#ab-probe strong').nth(i).inner_text()
+                    page.fill('#ab-depth','-1')
+                    assert page.locator('#ab-link').is_hidden()
+                    page.locator('#ab-intervals select').first.select_option('0')
+                    assert page.locator('#ab-depth').input_value()=='0.1524'
+                    assert page.locator('#ab-probe strong').all_text_contents()==['Topsoil','Till']
+                    track=page.locator('#ab-track-0')
+                    for key,value in [('ArrowDown','2'),('End','24'),('ArrowUp','23'),('Home','1')]:
+                        track.press(key)
+                        assert track.get_attribute('aria-valuenow')==value
+                        assert track.evaluate('el=>el===document.activeElement')
+                    page.locator('#ab-plot #band-0-5').click()
+                    assert track.get_attribute('aria-valuenow')=='6'
+                    assert page.locator('#ab-intervals select').first.input_value()=='5'
+                    page.click('[data-ab-metres="10"]')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.locator('#ab-view').screenshot(path=str(screenshots / f'ab-{width}.png'))
                     page.select_option('#ab-town',label='Calgary')
@@ -191,6 +222,16 @@ def main():
                     assert '∞' not in page.locator('#ab-plot').inner_text()
                     page.goto(f"http://127.0.0.1:{server.server_port}/welllayers/?view=ab")
                     page.wait_for_selector('#ab-cards article')
+                page.fill('#ab-id','1422237')
+                page.click('#ab-go')
+                page.locator('#ab-cards article').first.get_by_text('A · GIC 1422237',exact=True).wait_for()
+                assert page.input_value('#ab-id')=='1422237'
+                page.fill('#ab-id','95098')
+                page.click('#ab-go')
+                page.locator('#ab-cards .ab-caution').filter(has_text='exceeds the reported drilled depth').first.wait_for(timeout=4000)
+                page.goto(f"http://127.0.0.1:{server.server_port}/welllayers/?view=ab&wells=40000,257312&metres=0x10")
+                page.wait_for_selector('#ab-probe strong')
+                assert 'Invalid depth' in page.inner_text('#ab-message') and page.input_value('#ab-depth')=='10'
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: comparison filters, project subpath and mobile layout")

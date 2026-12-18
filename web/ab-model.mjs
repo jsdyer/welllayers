@@ -1,3 +1,14 @@
+// AWWID feet have up to six decimals. A four-place conversion factor preserves
+// them at ten places in metres, including a boundary copied into the probe.
+export function metres(feet) {
+  return Number((feet * 0.3048).toFixed(10));
+}
+
+export function sharedDepth(value) {
+  if (value === null || !/^(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(value)) return null;
+  return Number.isFinite(Number(value)/0.3048) ? Number(value) : null;
+}
+
 // The index is sorted by GIC ID with four fields per record, keeping it compact on mobile.
 export function findWell(points, id) {
   if (!/^[0-9]{1,9}$/.test(id)) return null;

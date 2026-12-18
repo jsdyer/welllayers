@@ -2,8 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {findWell,intervals,region} from '../web/ab-model.mjs';
-import {sampleAtDepth} from '../web/model.mjs';
+import {findWell,intervals,region,metres,sharedDepth} from '../web/ab-model.mjs';
+import {probeFeet,sampleAtDepth} from '../web/model.mjs';
+
+test('shared metre depths accept zero and fractional inputs, and reject malformed values',()=>{
+  for (const raw of [null,'',' ','-1','NaN','0x10','1e999','1e308','1.0m']) {
+    assert.equal(sharedDepth(raw),null);
+  }
+  for (const raw of ['0','.2','59.436','67.056','1e-4']) assert.equal(sharedDepth(raw),Number(raw));
+  assert.deepEqual([195,220].map(metres),[59.436,67.056]);
+});
 
 test('GIC lookup uses the full ID and preserves index zero',()=>{
   const points=[40,52000,-112000,100, 99,52000,-112000,90];
@@ -49,7 +57,10 @@ test('published Alberta example is reproducible from the bundled index and repor
     assert.equal(actual,id);
     assert.equal(report[2],depth);
     const layers=intervals(report[3],meta.materials);
+    assert.equal(sampleAtDepth({layers},5/.3048).matches[0][2],id===40000?'Shale':'Till');
     assert.equal(sampleAtDepth({layers},10/.3048).matches[0][2],'Shale');
+    assert.equal(sampleAtDepth({layers},20/.3048).matches[0][2],id===40000?'Shale':'Sandstone');
+    assert.equal(sampleAtDepth({layers},probeFeet(String(metres(depth)),'m')).status,'bottom');
   }
 });
 
@@ -59,6 +70,7 @@ test('all Alberta groups match the index, typed fields and published counts',()=
   const points=JSON.parse(gunzipSync(read('index.json.gz')));
   const counts={wells:0,reports:0,with_layers:0,with_depth:0,published_rows:0};
   const seen=new Set();
+  const boundaries=new Set();
   for (let file=0;file<Math.ceil(meta.counts.wells/meta.chunk);file++) {
     const group=JSON.parse(gunzipSync(read(file+'.json.gz')));
     for (const row of group) {
@@ -84,6 +96,7 @@ test('all Alberta groups match the index, typed fields and published counts',()=
           if (item.length!==2 || !Number.isFinite(bottom) || bottom<=0 || bottom<last ||
               !Number.isInteger(material) || !meta.materials[material]) assert.fail('Bad material row');
           last=bottom;
+          boundaries.add(bottom);
           counts.published_rows++;
           hasLayers=true;
         }
@@ -94,4 +107,5 @@ test('all Alberta groups match the index, typed fields and published counts',()=
     }
   }
   for (const [k,n] of Object.entries(counts)) assert.equal(n,meta.counts[k],k);
+  for (const feet of boundaries) assert.equal(probeFeet(String(metres(feet)),'m'),feet);
 });

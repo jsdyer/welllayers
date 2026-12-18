@@ -56,6 +56,19 @@ def main():
                 assert 'coarse sand' in page.locator('#pair-evidence').inner_text()
                 assert 'shale / unknown' in page.locator('#pair-evidence').inner_text()
                 assert 'depth=20' in page.url
+                for metres, count in [(20,13),(40,10),(60,5)]:
+                    page.locator(f'[data-metres="{metres}"]').click()
+                    assert f'{count} of 17 logs' in page.locator('#coverage-score').inner_text()
+                    assert page.locator('#probe-depth').input_value() == str(metres)
+                    assert 'area=Langley' in page.url
+                page.reload()
+                page.locator('#coverage-plot').wait_for()
+                assert '5 of 17' in page.locator('#coverage-score').inner_text()
+                page.locator('#coverage-slider').press('Home')
+                assert float(page.locator('#probe-depth').input_value()) == 0
+                page.locator('#coverage-plot').click()
+                assert 62 < float(page.locator('#probe-depth').input_value()) < 65
+                page.locator('#example').click()
                 page.locator('#sample summary').click()
                 assert page.locator('#sample-table tbody tr').count() == int(page.locator('#count').inner_text())
                 page.locator('#sample-area').select_option('Hammonds Plains')

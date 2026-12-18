@@ -1,3 +1,4 @@
+import {community} from './coverage-model.mjs';
 import {ontarioQuery,ontarioLog} from './ontario.mjs';
 import {drawColumns} from './columns.mjs';
 import {el,node,read,option,format} from "./shared.mjs";
@@ -79,7 +80,14 @@ if(view==='ab'){
    }
  }
  option('sample-area', 'All communities', '');
- for (const place of [...new Set(records.map(log => log.place))].sort()) option('sample-area', place, place);
+ function addArea(log) {
+   if (![...el('sample-area').options].some(o => o.value === community(log))) {
+     option('sample-area', log.place + ' · ' + log.province, community(log));
+   }
+ }
+ for (const log of [...records].sort((a, b) => a.place.localeCompare(b.place))) addArea(log);
+ const area = url.searchParams.get('area');
+ if (records.some(log => community(log) === area)) el('sample-area').value = area;
  option('sample-status', 'All evidence', '');
  for (const [status, label] of Object.entries(observations)) option('sample-status', label, status);
  const start = url.searchParams.get('depth');
@@ -89,6 +97,8 @@ if(view==='ab'){
  function update() {
    const selection = new URL(window.location.href);
    for (const id of controlIds) selection.searchParams.set(id, el(id).value);
+   if (el('sample-area').value) selection.searchParams.set('area', el('sample-area').value);
+   else selection.searchParams.delete('area');
    if (feet == null) selection.searchParams.delete('depth');
    else selection.searchParams.set('depth', el('probe-depth').value);
    window.history.replaceState(window.history.state, '', selection);
@@ -105,12 +115,23 @@ if(view==='ab'){
    update();
  });
  el('example').onclick = () => {
+   el('sample-area').value = ''; el('sample-status').value = '';
    el('left').value = 'BC-30145'; el('right').value = 'NS-000119';
    el('units').value = 'm'; el('probe-depth').value = '20';
    feet = probeFeet('20', 'm');
    update();
  };
- for (const id of ['sample-area', 'sample-status']) el(id).onchange = () => render(loadOntario);
+ el('sample-area').onchange = update;
+ el('sample-status').onchange = () => render(loadOntario);
+ for (const button of document.querySelectorAll('#coverage-examples button')) {
+   button.onclick = () => {
+     el('sample-area').value = 'Langley';
+     el('sample-status').value = '';
+     el('units').value = 'm';
+     el('probe-depth').value = button.dataset.metres;
+     el('probe-depth').dispatchEvent(new Event('input'));
+   };
+ }
  async function loadOntario(number, target) {
    const message = el('ontario-message');
    if (el('ontario-load').disabled) return;
@@ -138,9 +159,7 @@ if(view==='ab'){
        if (existing) existing.textContent = label;
        else option(id, label, key(log));
      }
-     if (![...el('sample-area').options].some(o => o.value === log.place)) {
-       option('sample-area', log.place, log.place);
-     }
+     addArea(log);
      el(target).value = key(log);
      el('count').textContent = format.format(records.length);
      message.textContent = 'Loaded Ontario ' + log.id + ' · ' + log.layers.length +
@@ -158,4 +177,5 @@ if(view==='ab'){
    loadOntario(el('ontario-id').value.trim(), 'left');
  });
  render(loadOntario);
+ if (location.hash === "#coverage") el("coverage").scrollIntoView();
 }catch{el("notice").textContent="The well logs could not be loaded. See Sources & method for the original records.";}

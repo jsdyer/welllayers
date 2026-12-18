@@ -9,6 +9,8 @@ Ontario adds selected geological logs from eight configurable townships and an o
 
 At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log.
 On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals.
+
+Choose Langley in the coverage chart. Compare 20, 40 and 60 metres and look for the steps where logs run out. Tap any depth or use the slider to check both wells and read individual source intervals in the table. Only selected logs with the exact community label count here.
 <!-- /coolcode:guide -->
 
 ## Reading the records
@@ -24,6 +26,10 @@ The address bar keeps the selected wells and depth units when a selection change
 The depth lookup uses the interval that begins at or above the chosen point and ends strictly below it. At 50 ft (15.24 m), Langley 30145 enters its coarse-sand interval. At 73 ft (22.2504 m), the log reaches its final boundary. An uncovered depth above the last boundary is a gap. An overlap displays every covering interval.
 
 A blank BC material field can still have an observation. The Nova Scotia archive supplies separate coded fields, and the display retains the terms from their provincial lookups. For example, “shale / unknown” includes a reported term alongside an unknown term. The location and evidence filters apply to the full sampled collection. All depths start at local ground level, which differs between sites.
+
+[Explore the Langley coverage chart](https://coolcode.ca/welllayers/?area=Langley&depth=20#coverage). Of the 18 selected B.C. tags, 17 carry the exact place “Langley”. The remaining log says “Township Of Langley”. In the December 4, 2026 B.C. sample, 13 of those 17 report material at 20 m, 10 at 40 m and 5 at 60 m. This describes the sample only.
+
+Each edge of every interval produces a step in the underlying series, with no interpolation. Only a single covering interval with material and no unknown term counts toward reported coverage. Blank, unknown, partial and overlapping intervals form a separate group. Gaps and absent intervals are distinguished from logs at or past their final boundary. The evidence filter changes only the table. Selecting a location changes the chart and table together. The address bar remembers the location and chosen depth. Live Ontario records only last for the tab. No extra data download is required for this chart.
 
 ## Data and updates
 

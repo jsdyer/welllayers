@@ -1,3 +1,5 @@
+import {community} from './coverage-model.mjs';
+import {renderCoverage} from './coverage.mjs';
 import {el, node} from './shared.mjs';
 import {depth, observations, sampleAtDepth} from './model.mjs';
 
@@ -30,6 +32,9 @@ function evidence(result, unit) {
 export function renderProbe(records, pair, feet, unit) {
   el('probe-label').textContent = 'Depth below ground (' + unit + ')';
   el('probe-depth').setAttribute('aria-invalid', String(feet == null));
+  const location = el('sample-area').value;
+  if (location) records = records.filter(log => community(log) === location);
+  renderCoverage(records, feet, unit);
   const ok = feet != null;
   el('sample').hidden = !ok;
   if (!ok) {
@@ -50,9 +55,8 @@ export function renderProbe(records, pair, feet, unit) {
   el('sample-title').textContent = 'Compare all ' + records.length + ' sampled logs at ' + point;
   el('sample-counts').textContent = Object.entries(observations).filter(([status]) => counts.has(status))
     .map(([status, label]) => label + ' (' + counts.get(status) + ')').join(' · ');
-  const location = el('sample-area').value;
   const status = el('sample-status').value;
-  const shown = results.filter(row => (!location || row.log.place === location) && (!status || row.result.status === status));
+  const shown = results.filter(row => (!status || row.result.status === status));
   el('filtered-count').textContent = shown.length + ' of ' + records.length + ' logs match these filters.';
   if (!shown.length) {
     el('sample-table').replaceChildren(node('p', 'No sample log matches this combination.'));

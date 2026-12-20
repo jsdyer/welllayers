@@ -1,6 +1,18 @@
-<!doctype html><html lang="en-CA" data-tool="{{TOOL_ID}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alberta and B.C. Well Maps · Ontario and Nova Scotia Well Logs · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA" data-tool="{{TOOL_ID}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alberta and B.C. Well Maps · Ontario and Nova Scotia Well Logs · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./field.css" media="screen"><script type="module" src="./app.mjs?v=field"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/welllayers/">
-</head><body><header><div class="inner top"><a href="https://coolcode.ca/">CoolCode.ca</a><a href="#sources">Sources &amp; method ↓</a></div><div class="inner hero"><div><h1>{{TITLE}}</h1><p data-coolcode-commitments><a href="/about/#our-commitments">No ads · No account · How CoolCode works</a></p><p>What lies below the surface? Compare recorded geological intervals in BC, Nova Scotia and Ontario. Explore B.C. and Alberta well maps and read Alberta drilling reports.</p></div><div class="metric"><strong id="count">…</strong><span>well logs</span><small id="stamp"></small></div></div></header><main class="inner">
+</head><body><a class="skip" href="#well-tabs">Skip to well tools</a>
+<header class="survey">
+ <div class="inner top"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; method ↓</a></div>
+ <div class="inner hero">
+  <div class="caption">
+   <span class="kicker">Canadian drilling records</span>
+   <h1>{{TITLE}}</h1>
+   <p>Compare B.C., Nova Scotia and Ontario drilling logs. Map nearby wells in B.C. and Alberta.</p>
+  </div>
+  <div aria-hidden="true" class="cutaway"></div>
+ </div>
+</header>
+<main class="inner">
 <nav id="well-tabs" aria-label="Well comparisons"><a href="./" id="pair-tab">Two well logs</a><a id="bc-tab" href="?view=bc">B.C. well map</a><a id="ab-tab" href="?view=ab">Alberta well map</a></nav>
 <div id="ab-view" hidden>
 <div class="ab-heading">
@@ -60,17 +72,19 @@
 </div>
 
 <div id="bc-view" hidden>
-<h2>Explore nearby well logs</h2>
+<div class="ab-heading"><h2 id="bc-heading" tabindex="-1">Explore nearby well logs</h2>
+<a id="bc-jump" href="#bc-compare">Compare the three logs ↓</a></div>
 <p id="bc-count" role="status">Opening the local B.C. location index…</p>
 <div id="bc-replay" hidden><p id="bc-note"></p><button id="bc-open">Load shared wells</button></div>
 <div id="bc-locator">
 <div>
+<label>Find a community<select id="bc-town"></select></label>
 <canvas id="bc-map" role="img" aria-label="B.C. well tag locations. Use town or coordinates to set the centre."></canvas>
 <div class="bc-buttons"><button id="bc-province">All B.C.</button><button id="bc-in">Zoom in</button><button id="bc-out">Zoom out</button></div>
 <p>Tap to move the crosshair. Teal dots show reported well locations rounded to 0.001°. A, B and C mark the current logs where visible. Closely spaced tags can overlap.</p>
 </div>
 <div>
-<label>Find a community<select id="bc-town"></select></label>
+
 <form id="bc-centre">
 <label>Latitude<input required id="bc-lat" type="number" min="48" max="60.1" step="any"></label>
 <label>Longitude<input required id="bc-lon" type="number" min="-140" max="-113" step="any"></label>
@@ -87,6 +101,8 @@
 </div>
 </div>
 <p class="bc-fine">Locations stay on your device. Load well requests only the chosen tag from <a href="https://apps.nrs.gov.bc.ca/gwells/">B.C. GWELLS</a> unless its log is already available. The comparison link includes only well tags and depth, without your map coordinates.</p>
+<div class="ab-heading"><h2 id="bc-compare" tabindex="-1">Compare B.C. well logs</h2>
+<a href="#bc-heading">Map and nearby records ↑</a></div>
 <div class="bc-buttons">
 <label>Depth in metres<input type="number" min="0" step="any" value="20" id="bc-depth"></label>
 <label>Move the depth marker<input type="range" min="0" max="100" step="0.1" id="bc-slider"></label>
@@ -96,11 +112,30 @@
 <div id="bc-cards" aria-live="polite"></div>
 <p>Select a band to read its midpoint across three wells, measured below local ground. Colours separate intervals and hatching shows gaps. Nearby logs do not establish what lies under a particular property.</p>
 <p class="bc-fine">Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence – British Columbia</a>. Map adapted from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and B.C. towns from <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The simplified coastline is for orientation only.</p>
-</div><div id="pair-view"><p><a href="?area=Langley&amp;depth=20#coverage">See how many Langley logs still report material at 20, 40 and 60 m ↓</a></p><form aria-label="Comparison filters" onsubmit="return false"><label>First well<select id="left"></select></label><label>Compare with<select id="right"></select></label><label>Depth units<select id="units"><option value="m">Metres</option><option value="ft">Feet</option></select></label><label>Depth axis<select id="scale"><option value="full">Both full logs</option><option value="shallow">To the shallower bottom</option></select></label></form><div id="shared-ontario"></div><section aria-labelledby="ontario-title"><h2 id="ontario-title">Look up another Ontario well</h2><p>The captured examples are a small sample. Enter any Ontario well record ID to request its geological intervals directly from the province. Try 1904682. A live lookup sends the ID to Ontario only when you choose to load the well. This tool keeps no personal search history.</p><form id="ontario-lookup"><label>Ontario well record ID<input id="ontario-id" inputmode="numeric" value="1904682" pattern="[0-9]{5,9}" required></label><button id="ontario-load" type="submit">Load well into first column</button></form><p id="ontario-message" role="status"></p></section><div id="well-comparison"><section aria-labelledby="columns-title"><h2 id="columns-title">Drilling intervals</h2><div id="well-plot"></div></section><p id="notice" role="status">Loading the published records…</p><section id="depth-probe" aria-labelledby="probe-title"><h2 id="probe-title">What did each driller record at this depth?</h2><p>Measure down from the ground at each well. A boundary belongs to the interval beginning there. The bottom of a log has no interval below it.</p>
-<div class="probe-controls"><label><span id="probe-label">Depth below ground (m)</span><input id="probe-depth" type="number" step="any" min="0" value="20"></label><button type="button" id="example">Try Langley and Hammonds Plains at 20 m</button></div>
+</div><div id="pair-view">
+<div class="pair-heading">
+<h2>Compare two well logs</h2>
+<div class="shortcuts"><a href="#depth-probe">Depth</a><a href="#ontario">Ontario ID lookup</a><a href="#coverage">Coverage</a><a href="#result">Full logs</a></div>
+</div><form aria-label="Comparison filters" onsubmit="return false"><label>First well<select id="left"></select></label><button id="swap" type="button" title="Swap wells" aria-label="Swap wells" disabled><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><path d="M2 7h19l-5-5M22 17H3l5 5"/></svg></button>
+<label>Compare with<select id="right"></select></label><label>Depth units<select id="units"><option value="m">Metres</option><option value="ft">Feet</option></select></label><label>Depth axis<select id="scale"><option value="full">Both full logs</option><option value="shallow">To the shallower bottom</option></select></label></form><div id="shared-ontario"></div><div id="well-comparison">
+<section id="depth-probe" tabindex="-1" aria-labelledby="probe-title">
+ <div class="desk">
+  <div class="depth-entry">
+   <h2 id="probe-title">Read both logs at one depth</h2>
+   <div class="depth-controls">
+    <label><span id="probe-label">Depth below ground (m)</span><input id="probe-depth" type="number" step="any" min="0" value="20"></label>
+    <label>Move the marker<input id="pair-slider" type="range" min="0" step="any" aria-describedby="depth-note"></label>
+   </div>
+   <p id="depth-note" role="status"></p>
+  </div>
+  <section aria-labelledby="columns-title"><h2 id="columns-title">Drilling intervals</h2><div id="well-plot"></div></section>
+  <div class="readings">
 <p id="probe-summary" role="status"></p><div id="pair-evidence"></div>
-<div id="coverage" hidden>
-<h2>How many logs still describe the ground?</h2>
+<button type="button" id="example">Try Langley and Hammonds Plains at 20 m</button></div>
+ </div><p id="notice" role="status">Loading the published records…</p>
+ <p class="depth-rule">Measure down from the ground at each well. A boundary belongs to the interval beginning there. The bottom of a log has no interval below it.</p>
+ <div id="coverage" hidden>
+<h2>How many logs still describe the ground?</h2><p><a href="?area=Langley&amp;depth=20#coverage">See how many Langley logs still report material at 20, 40 and 60 m ↓</a></p>
 <div class="probe-controls">
 <label>Sample location<select id="sample-area"></select></label>
 <div id="coverage-examples"><span>Try Langley, B.C.</span> <button type="button" data-metres="20">20 m</button>
@@ -121,7 +156,11 @@
 <details id="sample"><summary id="sample-title">Browse the entire sample at this depth</summary><p id="sample-counts"></p>
 <div class="probe-controls"><label>Evidence at this depth<select id="sample-status"></select></label></div>
 <p id="filtered-count" role="status"></p><div id="sample-table"></div></details></section>
-<section id="result" aria-label="Comparison"></section><details open><summary>Read the two logs at the same depth</summary><p>Each row begins where either driller recorded a boundary. Read across to compare the descriptions at that depth below the two sites.</p><table><thead><tr id="aligned-head"></tr></thead><tbody id="aligned"></tbody></table></details></div></div><details id="sources"><summary>Sources &amp; method</summary><p>The columns share a depth scale starting at each well’s ground surface. Each numbered band marks one recorded interval. Each colour separates a recorded interval. Matching numbers or colours across wells carry no geological meaning. The selected-depth line shows where to read each column. Hatching marks gaps within a log. The pale area below the final boundary marks its end. Different ground elevations and the distances between wells make these spot records unsuitable for tracing a continuous formation.</p><p>The first selection covers 18 Langley well tags. The Nova Scotia sample uses eight logs per community across six communities in Halifax County from the province’s 2020 public database. BC and Nova Scotia intervals use feet. Ontario intervals carry their own ft or m labels and are converted before comparison; exact source bounds remain beside each interval. Metres use 0.3048 metres per foot. Ontario material abbreviations are preserved as published. The Ontario samples are the first valid logs by well ID from a bounded query for each configured township; they are not representative of the province or every well in a community.</p><h3>Alberta well map</h3>
+<section id="result" aria-label="Comparison"></section><details open><summary>Read the two logs at the same depth</summary><p>Each row begins where either driller recorded a boundary. Read across to compare the descriptions at that depth below the two sites.</p><table><thead><tr id="aligned-head"></tr></thead><tbody id="aligned"></tbody></table></details>
+</div><section id="ontario" tabindex="-1" aria-labelledby="ontario-title"><h2 id="ontario-title">Look up another Ontario well</h2><p>The captured examples are a small sample. Enter any Ontario well record ID to request its geological intervals directly from the province. Try 1904682. A live lookup sends the ID to Ontario only when you choose to load the well. This tool keeps no personal search history.</p><form id="ontario-lookup"><label>Ontario well record ID<input id="ontario-id" inputmode="numeric" value="1904682" pattern="[0-9]{5,9}" required></label><button id="ontario-load" type="submit">Load well into first column</button></form><p id="ontario-message" role="status"></p><a href="#pair-view">Back to the two logs ↑</a></section>
+<div class="metric"><strong id="count">…</strong> <span>well logs</span><small id="stamp"></small></div>
+</div><p data-coolcode-commitments><a href="/about/#our-commitments">No ads · No account · How CoolCode works</a></p>
+<details id="sources"><summary>Sources &amp; method</summary><p>The columns share a depth scale starting at each well’s ground surface. Each numbered band marks one recorded interval. Each colour separates a recorded interval. Matching numbers or colours across wells carry no geological meaning. The selected-depth line shows where to read each column. Hatching marks gaps within a log. The pale area below the final boundary marks its end. Different ground elevations and the distances between wells make these spot records unsuitable for tracing a continuous formation.</p><p>The first selection covers 18 Langley well tags. The Nova Scotia sample uses eight logs per community across six communities in Halifax County from the province’s 2020 public database. BC and Nova Scotia intervals use feet. Ontario intervals carry their own ft or m labels and are converted before comparison; exact source bounds remain beside each interval. Metres use 0.3048 metres per foot. Ontario material abbreviations are preserved as published. The Ontario samples are the first valid logs by well ID from a bounded query for each configured township; they are not representative of the province or every well in a community.</p><h3>Alberta well map</h3>
 <p>Government of Alberta, Alberta Water Well Information Database (AWWID). Retrieved {{ALBERTA_DATE}} from <a href="https://groundwater.alberta.ca/WaterWells/d/">Alberta Water Wells</a>. Contains information licensed under the <a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>. <a href="https://open.alberta.ca/opendata/e8c42d2b-f8e4-4c7f-8540-9f7b3681ee41">Catalogue</a> · <a href="https://groundwater.alberta.ca/WaterWells/">Provincial map</a>.</p>
 <p>Try GIC well 40000. In Well_Reports.zip, match Wells.GIC_Well_ID through Well_ID to Well_Reports and through Well_Report_ID to Lithologies. Total_Depth_Drilled and the reported material bottoms are in feet. Blank and nonpositive depths are omitted. Each GIC ID contributes at most one depth to the regional median, the largest reported drilled depth across its reports. Distances use rounded coordinates and are approximate. The database also covers springs and test holes. Records are provisional and may change.</p>
 <p><!-- source-dates --></p><a href="https://data.ontario.ca/dataset/well-records">Ontario well records · Open Government Licence – Ontario ↗</a> · <a href="https://apps.nrs.gov.bc.ca/gwells/">B.C. GWELLS ↗</a> · <a href="https://novascotia.ca/nse/groundwater/welldatabase.asp">Nova Scotia well logs and manual ↗</a><p><a href="{{SOURCE_URL}}#readme">Full guide and source code ↗</a></p></details><section><h2>Community well-log guides</h2><!-- community-guides --><p><a href="https://coolcode.ca/waternotice/">Water Notice</a> · <a href="https://coolcode.ca/field-notes/provincial-records-without-false-equivalence/">Reading provincial records</a></p></section><noscript>Enable JavaScript to compare the published records.</noscript></main><footer><p><a href="https://coolcode.ca/report/?tool=welllayers" referrerpolicy="no-referrer">Report an issue</a></p></footer>

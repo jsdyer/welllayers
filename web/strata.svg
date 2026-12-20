@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 248">
+ <defs>
+  <pattern id="sand" width="22" height="13" patternUnits="userSpaceOnUse">
+   <path d="M5 3h1m9 6h1m3-8h.1M0 10h.1" stroke="#9d552a" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+  </pattern>
+  <pattern id="stones" width="50" height="23" patternUnits="userSpaceOnUse">
+   <path fill="#e69568" d="M4 6l7-4 6 1 4 6-12 1zm26 7 9-5 6 6-6 4-8-1zM8 19l8-6 9 7-15 1z"/>
+  </pattern>
+  <pattern id="mud" width="39" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+   <path d="M0 2h17m5 0h6m-19 6h21m3 0h6" stroke="#385666" stroke-width="1.6"/>
+  </pattern>
+  <pattern id="ruler" width="19" height="30" patternUnits="userSpaceOnUse">
+   <path d="M0 0H18M0 10H9M0 20H9" stroke="#fffbe6" stroke-width="2"/>
+  </pattern>
+  <path id="hill" d="M0 96Q53 81 112 102T235 108Q319 95 384 109Q470 127 524 102Q598 75 640 88V248H0Z"/>
+  <path id="rock" d="M0 184Q58 176 126 202C232 248 286 136 393 185S535 190 640 170V248H0Z"/>
+  <path id="pine" fill="currentColor" d="M0 0l-8 19h4l-9 14h6l-10 16h15v7h4v-7h15L7 33h6L4 19h4z"/>
+  <g id="group">
+   <use href="#pine" transform="translate(2,20) scale(.64)"/>
+   <use href="#pine" x="20"/>
+   <use href="#pine" transform="translate(41,12) scale(.78)"/>
+   <use href="#pine" transform="translate(56,29) scale(.5)"/>
+  </g>
+  <g id="bore">
+   <path d="M0 0v102" stroke="#182f39" stroke-width="11"/>
+   <path d="M0 0v99" stroke="#fff5c9" stroke-width="5"/>
+   <path d="M0 58v39" stroke="#77d9df" stroke-width="5"/>
+   <path d="M-9 0h18v7H-9z" fill="#d86236" stroke="#182f39" stroke-width="2"/>
+   <rect x="9" y="21" width="18" height="80" fill="url(#ruler)"/>
+  </g>
+ </defs>
+ <path d="M0 0H640V248H0Z" fill="#d9ebe5"/>
+ <circle cx="492" cy="52" r="42" fill="#ffbf54"/>
+ <path fill="#fffcef" d="M363 39q4-6 13-6 8-14 23-7 16-4 23 10h19v3zm-298 3q5-9 20-8 17-22 37-5 13-4 23 8l34 5zM503 62q6-5 18-5 12-12 27-1 8-5 20 6z"/>
+ <path fill="#8ab0ac" d="M0 92L69 55l23 8 40-19 67 33L311 8l33 29 18-2 78 42 34-16 91 11 75-43v97H0Z"/>
+ <path fill="#fffbed" d="M238 53L311 8l33 29 18-2 36 20-42-12-9 7-41-24-8 12-7-6zm340 8 62-32v15l-12-3-11 11-7-5z"/>
+ <path fill="#4e827c" d="M0 75l57-8 105 14 109-26 70 13 47-6 94 26 38-16 53-6 67-21v85H0Z"/>
+ <path fill="#215456" d="M0 94Q82 61 167 96L254 116 395 89 479 98 574 80 640 69V139H0Z"/>
+ <g color="#143f41">
+  <use href="#group" transform="translate(3 36)"/>
+  <use href="#group" transform="translate(38 25) scale(1.3)"/>
+  <use href="#group" transform="translate(100 65) scale(.75)"/>
+  <use href="#group" transform="translate(212 70) scale(.82)"/>
+  <use href="#group" transform="translate(337 76) scale(.6)"/>
+  <use href="#group" transform="translate(395 54) scale(1.13)"/>
+  <use href="#group" transform="translate(547 50) scale(.87)"/>
+  <use href="#group" transform="translate(590 25) scale(1.2)"/>
+ </g>
+ <use href="#hill" fill="#f1c374"/>
+ <use href="#hill" fill="url(#sand)"/>
+ <path d="M0 108Q72 108 123 126T232 126Q321 111 378 124Q462 147 534 118Q602 98 640 101V88Q598 75 524 102Q470 127 384 109Q319 95 235 108Q171 122 112 102Q53 81 0 96Z" fill="#806035"/>
+ <path d="M0 151Q68 139 148 172C235 207 291 124 386 155S527 168 640 129V248H0Z" fill="#b9603c"/>
+ <path d="M0 151Q68 139 148 172C235 207 291 124 386 155S527 168 640 129V248H0Z" fill="url(#stones)"/>
+ <use href="#rock" fill="#637f87"/>
+ <use href="#rock" fill="url(#mud)"/>
+ <path fill="#173d4a" d="M0 218Q63 215 130 236T265 222Q327 190 387 213T521 238L640 196V248H0Z"/>
+ <path d="M0 237Q68 224 109 244M270 229Q308 209 351 215M554 237L640 208M600 240L640 226" fill="none" stroke="#486b71" stroke-width="4"/>
+ <path d="M0 96Q53 81 112 102T235 108Q319 95 384 109Q470 127 524 102Q598 75 640 88" fill="none" stroke="#91a550" stroke-width="7"/>
+ <g stroke="#193541" fill="none" stroke-width="3" stroke-linejoin="round">
+  <path d="M148 112l22-88h8l22 88-44-27 32-14-23-17 16-14h-14l16 14-22 17 31 14-44 27h52"/>
+  <path d="M174 27v85" stroke-width="2"/>
+  <path fill="#f9ba4b" d="M165 17h18v12h-18zM138 99h41v12h-41z"/>
+  <path d="M463 114V84h43v28" fill="#fcdbab"/>
+  <path d="M451 89l33-20 33 20z" fill="#c35533"/>
+  <path d="M478 114V95h12v18" fill="#193541"/>
+ </g>
+ <path fill="#163941" d="M209 101h43l-8-14h-13v-6h-22z"/>
+ <circle cx="217" cy="106" r="7" fill="#142c36"/><circle cx="241" cy="104" r="7" fill="#142c36"/>
+ <use href="#bore" x="174" y="109"/>
+ <use href="#bore" x="534" y="94"/>
+ <path d="M20 153h98M223 146h38m187 9h41" stroke="#fff3c3" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

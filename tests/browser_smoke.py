@@ -32,6 +32,18 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/welllayers/")
                 page.locator("#result article").first.wait_for()
                 assert page.locator("#result article").count() == 2
+                pair = [page.input_value(i) for i in ("#left", "#right")]
+                page.click("#swap")
+                assert [page.input_value(i) for i in ("#left", "#right")] == pair[::-1]
+                assert "left=" + pair[1] in page.url
+                page.click("#swap")
+                page.locator("#pair-slider").press("Home")
+                assert float(page.input_value("#probe-depth")) == 0
+                page.fill("#probe-depth", "9999")
+                assert "outside" in page.inner_text("#depth-note")
+                assert float(page.input_value("#probe-depth")) == 9999
+                page.fill("#probe-depth", "20")
+                assert float(page.input_value("#pair-slider")) == 20
                 page.get_by_label("Depth units").select_option("ft")
                 assert "Depth (ft)" in page.locator("article").first.inner_text()
                 assert page.locator(".slice").count() > 2
@@ -116,6 +128,10 @@ def main():
                 page.wait_for_function("document.querySelector('#bc-near').options.length>0")
                 assert page.locator("#bc-cards article").count()==3
                 assert "coarse sand" in page.locator("#bc-cards").inner_text()
+                page.click("#bc-jump")
+                assert page.url.endswith("#bc-compare")
+                page.click('a[href="#bc-heading"]')
+                assert page.url.endswith("#bc-heading")
                 page.select_option("#bc-town",label="Fort Langley")
                 page.click("#bc-in")
                 page.click("#bc-map")

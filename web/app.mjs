@@ -17,6 +17,7 @@ function panel(log,max,unit){
 function render(loadOntario){
  const columns = ["left","right"];
  const logs = columns.map(id=>records.find(r=>key(r)===el(id).value));
+ el('swap').disabled = el('left').disabled;
  const pending = el('shared-ontario');
  pending.replaceChildren();
  el('well-comparison').hidden = logs.some(log => !log);
@@ -33,6 +34,17 @@ function render(loadOntario){
  }
  const max=extent(logs);
  const limit=el("scale").value==="shallow" ? Math.min(...logs.map(log=>extent([log]))) : max;
+ // Use the same displayed depth axis as the plotted logs. Never clip an
+ // entered depth to this axis: it still drives the sample and both readings.
+ const slider = el('pair-slider');
+ const axisUnit = el('units').value;
+ const maxDepth = Number(depth(limit, axisUnit).toPrecision(14));
+ slider.max = String(maxDepth);
+ slider.value = feet == null ? '0' : el('probe-depth').value;
+ slider.setAttribute('aria-valuetext', slider.value + ' ' + axisUnit);
+ el('depth-note').textContent = feet != null && feet > limit
+   ? 'Marker outside the displayed axis. The readings still use your entered depth.'
+   : '';
  el("well-plot").replaceChildren(drawColumns(logs,limit,el("units").value,feet,value=>{
    el('probe-depth').value=String(Number(depth(value,el("units").value).toPrecision(12)));
    el('probe-depth').dispatchEvent(new Event('input'));
@@ -56,12 +68,12 @@ el(mapView?view+'-tab':'pair-tab').setAttribute('aria-current','page');
 if(view==='ab'){
  el('pair-view').hidden=true;el('ab-view').hidden=false;
  document.querySelector('.metric').hidden=true;
- document.querySelector('.hero p:last-child').textContent='How deep did nearby drillers go? Explore Alberta well records and compare the materials recorded at two sites.';
+ document.querySelector('.caption p').textContent='How deep did nearby drillers go? Explore Alberta well records and compare the materials recorded at two sites.';
  import('./ab.mjs').catch(()=>el('ab-count').textContent='The Alberta map could not load. Reload the page or open the provincial source.');
 }else if(mapView){
  el('pair-view').hidden=true;el('bc-view').hidden=false;
  document.querySelector('.metric').hidden=true;
- document.querySelector('.hero p:last-child').textContent='Explore the provincial well index, select three logs and see what drillers recorded at the same depth.';
+ document.querySelector('.caption p').textContent='Explore the provincial well index, select three logs and see what drillers recorded at the same depth.';
  import('./bc.mjs').catch(()=>el('bc-count').textContent='The map module failed to load. Reload the page or choose Two well logs.');
 }else try{
  const [status,logs]=await Promise.all([read("status"),read("logs")]);records=logs;
@@ -114,6 +126,18 @@ if(view==='ab'){
    feet = probeFeet(el('probe-depth').value, el('units').value);
    update();
  });
+ el('swap').onclick = () => {
+   const first = el('left').value;
+   el('left').value = el('right').value;
+   el('right').value = first;
+   update();
+ };
+ el('pair-slider').oninput = event => {
+   const slider = event.currentTarget;
+   const metresOrFeet = Number(slider.valueAsNumber.toFixed(3));
+   el('probe-depth').value = slider.value === slider.max ? slider.max : String(Math.min(metresOrFeet, Number(slider.max)));
+   el('probe-depth').dispatchEvent(new Event('input'));
+ };
  el('example').onclick = () => {
    el('sample-area').value = ''; el('sample-status').value = '';
    el('left').value = 'BC-30145'; el('right').value = 'NS-000119';
@@ -135,7 +159,7 @@ if(view==='ab'){
  async function loadOntario(number, target) {
    const message = el('ontario-message');
    if (el('ontario-load').disabled) return;
-   const controls = [el('ontario-load'), el('example'), el('left'), el('right'), el('units'), el('scale'),
+   const controls = [el('swap'), el('ontario-load'), el('example'), el('left'), el('right'), el('units'), el('scale'),
                      ...el('shared-ontario').querySelectorAll('button')];
    controls.forEach(control => control.disabled = true);
    message.textContent = 'Requesting the Ontario well record…';
